@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LoCotizo – Tu voz arma tu proforma</title>
+<meta name="description" content="LoCotizo: app móvil para trabajadores de oficio de Santa Cruz de la Sierra. Graba un audio y recibe tu proforma profesional en PDF.">
+<style>
+  :root{--naranja:#F28C28;--naranja-osc:#d9741a;--negro:#1c1c1e;--gris:#4a4a4f;--gris-cl:#f5f5f7;--borde:#e6e6ea}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:64px}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--negro);background:#fff;line-height:1.6}
+  a{color:inherit}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+  /* Menú */
+  header{position:fixed;top:0;left:0;right:0;z-index:10;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--borde)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .logo{font-weight:800;font-size:1.25rem;text-decoration:none}
+  .logo span{color:var(--naranja)}
+  #menu-toggle{display:none}
+  .burger{display:flex;flex-direction:column;gap:5px;cursor:pointer;padding:8px}
+  .burger i{width:24px;height:2px;background:var(--negro);display:block}
+  .links{display:none;position:absolute;top:60px;left:0;right:0;background:#fff;border-bottom:1px solid var(--borde);flex-direction:column;padding:8px 20px 16px}
+  .links a{text-decoration:none;padding:10px 0;font-weight:500;color:var(--gris)}
+  .links a:hover{color:var(--naranja)}
+  #menu-toggle:checked ~ .links{display:flex}
+  @media(min-width:820px){
+    .burger{display:none}
+    .links{display:flex!important;position:static;flex-direction:row;gap:24px;padding:0;border:0;background:none}
+    .links a{padding:0;font-size:.95rem}
+  }
+
+  section{padding:72px 0}
+  section:nth-of-type(even){background:var(--gris-cl)}
+  h2{font-size:1.75rem;line-height:1.25;margin-bottom:8px}
+  .kicker{color:var(--naranja);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:.8rem;margin-bottom:6px}
+  .lead{color:var(--gris);max-width:640px;margin-bottom:32px}
+
+  .btn{display:inline-block;background:var(--naranja);color:#fff;text-decoration:none;font-weight:700;padding:14px 28px;border-radius:999px;transition:background .2s,transform .2s}
+  .btn:hover{background:var(--naranja-osc);transform:translateY(-1px)}
+
+  /* Hero */
+  #inicio{padding:128px 0 80px;background:linear-gradient(180deg,#fff 0%,#fff6ec 100%)}
+  #inicio h1{font-size:2.6rem;font-weight:800;line-height:1.1}
+  #inicio h1 span{color:var(--naranja)}
+  .eslogan{font-size:1.35rem;font-weight:600;margin:12px 0 16px}
+  .hero-txt{color:var(--gris);max-width:560px;margin-bottom:28px}
+  .hero-grid{display:grid;gap:40px;align-items:center}
+  .mock{background:var(--negro);color:#fff;border-radius:28px;padding:22px;max-width:300px;margin:0 auto;box-shadow:0 20px 50px rgba(0,0,0,.18)}
+  .mock .bubble{background:#2c2c2e;border-radius:14px;padding:12px 14px;font-size:.88rem;margin-bottom:14px}
+  .mock .bubble b{color:var(--naranja)}
+  .mock .pdf{background:#fff;color:var(--negro);border-radius:12px;padding:14px;font-size:.82rem}
+  .mock .pdf .row{display:flex;justify-content:space-between;border-bottom:1px dashed var(--borde);padding:4px 0}
+  .mock .pdf .tot{font-weight:800;border:0;color:var(--naranja-osc)}
+  @media(min-width:820px){.hero-grid{grid-template-columns:1.3fr 1fr}#inicio h1{font-size:3.4rem}}
+
+  /* Tarjetas */
+  .grid3{display:grid;gap:20px}
+  @media(min-width:720px){.grid3{grid-template-columns:repeat(3,1fr)}}
+  .card{background:#fff;border:1px solid var(--borde);border-radius:16px;padding:24px}
+  .card .ico{font-size:1.9rem;margin-bottom:10px}
+  .card h3{font-size:1.1rem;margin-bottom:6px}
+  .card p{color:var(--gris);font-size:.95rem}
+  .num{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:var(--naranja);color:#fff;font-weight:800;margin-bottom:12px}
+
+  .ejemplo{margin-top:28px;background:#fff;border-left:5px solid var(--naranja);border-radius:12px;padding:22px;border-top:1px solid var(--borde);border-right:1px solid var(--borde);border-bottom:1px solid var(--borde)}
+  .ejemplo q{display:block;font-style:italic;color:var(--gris);margin:8px 0 14px}
+  .ejemplo table{width:100%;max-width:420px;border-collapse:collapse;font-size:.95rem}
+  .ejemplo td{padding:6px 0;border-bottom:1px solid var(--borde)}
+  .ejemplo td:last-child{text-align:right;white-space:nowrap}
+  .ejemplo tr.total td{font-weight:800;border:0;color:var(--naranja-osc)}
+
+  /* Incluye */
+  .lista{display:grid;gap:12px;list-style:none}
+  @media(min-width:720px){.lista{grid-template-columns:repeat(2,1fr)}}
+  .lista li{background:#fff;border:1px solid var(--borde);border-radius:12px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+  .lista li::before{content:"✓";color:#fff;background:var(--naranja);border-radius:50%;min-width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:800;margin-top:2px}
+  .nota{margin-top:20px;color:var(--gris);font-size:.92rem}
+
+  /* Precios */
+  .precios{display:grid;gap:20px;max-width:760px}
+  @media(min-width:720px){.precios{grid-template-columns:1fr 1fr}}
+  .plan{border:2px solid var(--borde);border-radius:18px;padding:28px;background:#fff}
+  .plan.dest{border-color:var(--naranja)}
+  .plan h3{font-size:1.2rem}
+  .precio{font-size:2.2rem;font-weight:800;margin:6px 0 4px}
+  .precio small{font-size:1rem;font-weight:500;color:var(--gris)}
+  .plan p{color:var(--gris)}
+
+  /* BMC */
+  .bmc{border:2px dashed var(--borde);border-radius:18px;padding:48px 20px;text-align:center;background:#fff}
+  .bmc .ico{font-size:2.2rem}
+  .bmc p{color:var(--gris);font-size:1.15rem;font-weight:600;margin-top:6px}
+
+  /* Contacto */
+  #contacto{background:var(--negro)!important;color:#fff;text-align:center}
+  #contacto .lead{color:#c7c7cc;margin:0 auto 28px}
+  .badge{display:inline-block;margin-top:22px;border:1px solid #48484a;color:#c7c7cc;border-radius:999px;padding:8px 16px;font-size:.9rem}
+
+  footer{background:#111;color:#8e8e93;text-align:center;font-size:.85rem;padding:22px 20px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#inicio" class="logo">Lo<span>Cotizo</span></a>
+    <input type="checkbox" id="menu-toggle" aria-label="Abrir menú">
+    <label for="menu-toggle" class="burger" aria-hidden="true"><i></i><i></i><i></i></label>
+    <nav class="links" id="links">
+      <a href="#inicio">Inicio</a>
+      <a href="#problema">Problema</a>
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#precios">Precios</a>
+      <a href="#bmc">BMC</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- 1. Inicio -->
+  <section id="inicio">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Lo<span>Cotizo</span></h1>
+        <p class="eslogan">Tu voz arma tu proforma.</p>
+        <p class="hero-txt">La app móvil para plomeros, electricistas, albañiles, carpinteros e instaladores de Santa Cruz de la Sierra: grabas un audio describiendo el trabajo y en segundos tienes una proforma profesional en PDF, con tus propias tarifas, lista para enviar por WhatsApp.</p>
+        <a href="#contacto" class="btn">Quiero probarla</a>
+      </div>
+      <div class="mock" aria-hidden="true">
+        <div class="bubble">🎙️ <b>Audio</b> · "Instalar una puerta: instalación 250, trabajo adicional 50."</div>
+        <div class="pdf">
+          <strong>📄 PROFORMA</strong>
+          <div class="row"><span>Instalación de puerta</span><span>Bs 250</span></div>
+          <div class="row"><span>Trabajo adicional</span><span>Bs 50</span></div>
+          <div class="row tot"><span>Total</span><span>Bs 300</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Problema -->
+  <section id="problema">
+    <div class="wrap">
+      <p class="kicker">El problema</p>
+      <h2>Buenos trabajadores, cotizaciones informales</h2>
+      <p class="lead">Hoy muchos trabajadores de oficio independientes cotizan de palabra, en papel o con audios de WhatsApp.</p>
+      <div class="grid3">
+        <div class="card"><div class="ico">🗣️</div><h3>Cotiza de forma informal</h3><p>El precio se da de palabra, en un papel o en un audio que el cliente tiene que volver a escuchar.</p></div>
+        <div class="card"><div class="ico">📉</div><h3>Se ve poco profesional</h3><p>Sin un documento ordenado, no queda claro qué se cobra ni por qué.</p></div>
+        <div class="card"><div class="ico">🚪</div><h3>Pierde clientes</h3><p>El cliente termina eligiendo a quien le presenta un presupuesto claro y ordenado.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Cómo funciona -->
+  <section id="como-funciona">
+    <div class="wrap">
+      <p class="kicker">Cómo funciona</p>
+      <h2>De un audio a una proforma en 3 pasos</h2>
+      <p class="lead">Tú pones los precios. La app solo ordena y calcula: no inventa tarifas.</p>
+      <div class="grid3">
+        <div class="card"><span class="num">1</span><h3>🎙️ Graba un audio</h3><p>Describe el trabajo como se lo contarías a un colega, con lo que cobras por cada parte.</p></div>
+        <div class="card"><span class="num">2</span><h3>🤖 La IA calcula con tus tarifas</h3><p>Identifica cada servicio, aplica tus precios y suma el total.</p></div>
+        <div class="card"><span class="num">3</span><h3>📲 Recibe tu PDF y envíalo</h3><p>Obtienes una proforma profesional en PDF, lista para mandar por WhatsApp.</p></div>
+      </div>
+
+      <div class="ejemplo">
+        <strong>Ejemplo real de uso</strong>
+        <q>Me pidieron instalar una puerta. Por la instalación cobro 250 bolivianos y por el trabajo adicional 50.</q>
+        <table>
+          <tr><td>Instalación de puerta</td><td>Bs 250</td></tr>
+          <tr><td>Trabajo adicional</td><td>Bs 50</td></tr>
+          <tr class="total"><td>Total de la proforma</td><td>Bs 300</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Qué incluye -->
+  <section id="incluye">
+    <div class="wrap">
+      <p class="kicker">La proforma</p>
+      <h2>Qué incluye tu proforma</h2>
+      <p class="lead">Un documento claro que tu cliente entiende de un vistazo.</p>
+      <ul class="lista">
+        <li>Datos del trabajador y del cliente</li>
+        <li>Detalle de los servicios</li>
+        <li>Total en números y en letras</li>
+        <li>Plazo de ejecución</li>
+        <li>Anticipo</li>
+        <li>Garantía</li>
+        <li>Leyenda "Materiales no incluidos"</li>
+      </ul>
+      <p class="nota">💡 LoCotizo cotiza solo mano de obra. Los materiales los compra el cliente.</p>
+    </div>
+  </section>
+
+  <!-- 5. Precios -->
+  <section id="precios">
+    <div class="wrap">
+      <p class="kicker">Precios</p>
+      <h2>Simple y sin mensualidad</h2>
+      <p class="lead">Empieza gratis y recarga solo cuando lo necesites.</p>
+      <div class="precios">
+        <div class="plan">
+          <h3>Gratis</h3>
+          <div class="precio">Bs 0</div>
+          <p>15 proformas al mes viendo un video corto.</p>
+        </div>
+        <div class="plan dest">
+          <h3>Recargas</h3>
+          <div class="precio"><small>desde</small> Bs 5</div>
+          <p>Por 10 proformas. No vencen y no hay mensualidad.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. BMC -->
+  <section id="bmc">
+    <div class="wrap">
+      <p class="kicker">BMC</p>
+      <h2>Modelo de negocio (BMC)</h2>
+      <div class="bmc" style="margin-top:24px">
+        <div class="ico">🧩</div>
+        <p>Próximamente</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Contacto -->
+  <section id="contacto">
+    <div class="wrap">
+      <p class="kicker">Contacto</p>
+      <h2>¿Eres trabajador de oficio? Queremos escucharte</h2>
+      <p class="lead">Ayúdanos a construir LoCotizo respondiendo una encuesta corta.</p>
+      <!-- ENLACE DE LA ENCUESTA: reemplaza "#" por el enlace de Google Forms -->
+      <a href="#" class="btn" id="encuesta">Responder la encuesta</a>
+      <br>
+      <span class="badge">📱 App en desarrollo – Próximamente en Play Store</span>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Proyecto académico – Desarrollo Empresarial Tecnológico – UTEPSA, 2026
+</footer>
+
+<script>
+  // Cierra el menú móvil al elegir una sección
+  document.querySelectorAll('#links a').forEach(function(a){
+    a.addEventListener('click',function(){document.getElementById('menu-toggle').checked=false;});
+  });
+</script>
+</body>
+</html>
