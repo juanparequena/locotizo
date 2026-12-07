@@ -5,8 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>LoCotizo – Tu voz arma tu proforma</title>
-  <meta name="description"
-    content="LoCotizo: app móvil para trabajadores de oficio de Santa Cruz de la Sierra. Graba un audio y recibe tu proforma profesional en PDF.">
+  <meta name="description" content="LoCotizo: bot de WhatsApp para trabajadores de oficio de Santa Cruz. Mándale un audio y recibe tu proforma en PDF en segundos.">
   <style>
     :root {
       --naranja: #F28C28;
@@ -287,7 +286,7 @@
       background: #f5f5f7;
       border-radius: 30px;
       padding: 18px 14px 16px;
-      min-height: 480px;
+      min-height: 400px;
       display: flex;
       flex-direction: column;
       gap: 12px
@@ -432,6 +431,139 @@
 
       #inicio h1 {
         font-size: 3.6rem
+      }
+    }
+
+    /* Chat de WhatsApp en la maqueta */
+    .chat {
+      background: #efe7dd;
+      border-radius: 18px;
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1
+    }
+
+    .msg {
+      max-width: 88%;
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-size: .76rem;
+      line-height: 1.4;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, .08)
+    }
+
+    .msg.yo {
+      align-self: flex-end;
+      background: #dcf8c6
+    }
+
+    .msg.bot {
+      align-self: flex-start;
+      background: #fff
+    }
+
+    .msg .audio {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px
+    }
+
+    .msg .audio .rec-btn {
+      width: 28px;
+      height: 28px;
+      font-size: .75rem
+    }
+
+    .msg .wave {
+      height: 20px
+    }
+
+    .msg em {
+      color: var(--gris)
+    }
+
+    .pdf-file {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      background: #f5f5f7;
+      border-radius: 8px;
+      padding: 8px;
+      margin-top: 6px
+    }
+
+    .pdf-file b {
+      display: block;
+      font-size: .75rem
+    }
+
+    .pdf-file small {
+      color: var(--gris);
+      font-size: .68rem
+    }
+
+    .pdf-ico {
+      background: #e5484d;
+      color: #fff;
+      font-weight: 800;
+      font-size: .6rem;
+      border-radius: 4px;
+      padding: 6px 4px
+    }
+
+    .aviso {
+      display: block;
+      margin-top: 12px;
+      font-size: .85rem;
+      color: var(--gris)
+    }
+
+    /* Proforma con imagen */
+    .prof-grid {
+      display: grid;
+      gap: 32px;
+      align-items: start
+    }
+
+    .prof-img {
+      width: 100%;
+      max-width: 420px;
+      margin: 0 auto;
+      display: block;
+      border-radius: 12px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, .15);
+      background: #fff
+    }
+
+    .prof-pie {
+      text-align: center;
+      font-size: .82rem;
+      color: var(--gris);
+      margin-top: 10px
+    }
+
+    @media(min-width:820px) {
+      .prof-grid {
+        grid-template-columns: 1.1fr 1fr
+      }
+
+      .prof-grid .lista {
+        grid-template-columns: 1fr
+      }
+    }
+
+    /* Funciones */
+    .grid2 {
+      display: grid;
+      gap: 20px
+    }
+
+    @media(min-width:720px) {
+      .grid2 {
+        grid-template-columns: 1fr 1fr
       }
     }
 
@@ -680,6 +812,7 @@
         <a href="#inicio">Inicio</a>
         <a href="#problema">Problema</a>
         <a href="#como-funciona">Cómo funciona</a>
+        <a href="#funciones">Qué sabe hacer</a>
         <a href="#precios">Precios</a>
         <a href="#bmc">BMC</a>
         <a href="#contacto">Contacto</a>
@@ -692,37 +825,41 @@
     <section id="inicio">
       <div class="wrap hero-grid">
         <div>
-          <span class="pill">🎙️ LoCotizo · Para trabajadores de oficio</span>
+          <span class="pill">💬 Bot de WhatsApp · Santa Cruz</span>
           <h1>Tu voz arma<br><span>tu proforma.</span></h1>
-          <p class="hero-txt">Graba un audio y recibe en segundos una proforma profesional en PDF, con tus tarifas y
-            lista para WhatsApp.</p>
+          <p class="hero-txt">Mándale un audio por WhatsApp con el cliente, los trabajos y tus precios. En segundos te
+            llega la proforma en PDF, lista para reenviar a tu cliente.</p>
           <div class="ctas">
-            <a href="#contacto" class="btn">Quiero probarla</a>
+            <a href="https://forms.gle/oD3PF4WaUZBLARkf9" class="btn" target="_blank" rel="noopener">Quiero probar LoCotizo</a>
             <a href="#como-funciona" class="btn-sec">Ver cómo funciona</a>
           </div>
+          <small class="aviso">🧪 Versión de prueba: te damos acceso por orden de llegada.</small>
           <ul class="checks">
-            <li>Tus propias tarifas</li>
-            <li>PDF profesional</li>
-            <li>Listo para WhatsApp</li>
+            <li>Sin instalar nada</li>
+            <li>Con tus propios precios</li>
+            <li>PDF en segundos</li>
           </ul>
         </div>
 
         <div class="phone" aria-hidden="true">
           <div class="screen">
-            <div class="app-bar">Lo<span style="margin-right:auto">Cotizo</span>☰</div>
-            <div class="rec">
-              <div class="rec-btn">🎙️</div>
-              <div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="app-bar">Lo<span style="margin-right:auto">Cotizo</span>💬</div>
+            <div class="chat">
+              <div class="msg yo">
+                <div class="audio">
+                  <div class="rec-btn">🎙️</div>
+                  <div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                </div>
+                <em>"Para doña Rosa, en Equipetrol: cambio de 2 grifos a 80 cada uno y un inodoro 150"</em>
+              </div>
+              <div class="msg bot">
+                ¡Listo, maestro! Aquí está su proforma 👇
+                <div class="pdf-file">
+                  <span class="pdf-ico">PDF</span>
+                  <div><b>Proforma N° 0001</b><small>Total: Bs 310,00</small></div>
+                </div>
+              </div>
             </div>
-            <p class="quote">"Instalar una puerta: por la instalación cobro 250 y por el trabajo adicional 50."</p>
-            <div class="doc">
-              <div class="doc-head">📄 PROFORMA <small>PDF</small></div>
-              <div class="row"><span>Instalación de puerta</span><span>Bs 250</span></div>
-              <div class="row"><span>Trabajo adicional</span><span>Bs 50</span></div>
-              <div class="row tot"><span>Total</span><span>Bs 300</span></div>
-              <div class="letras">Son: Trescientos 00/100 bolivianos</div>
-            </div>
-            <div class="wa">Enviar por WhatsApp</div>
           </div>
         </div>
       </div>
@@ -760,59 +897,103 @@
       <div class="wrap">
         <p class="kicker">Cómo funciona</p>
         <h2>De un audio a una proforma en 3 pasos</h2>
-        <p class="lead">Tú pones los precios. La app solo ordena y calcula: no inventa tarifas.</p>
+        <p class="lead">Tú pones los precios. La IA entiende tu audio y el sistema saca la cuenta. Nunca inventa
+          precios.</p>
         <div class="grid3">
           <div class="card"><span class="num">1</span>
-            <h3>🎙️ Graba un audio</h3>
-            <p>Describe el trabajo como se lo contarías a un colega, con lo que cobras por cada parte.</p>
+            <h3>🎙️ Mandas un audio</h3>
+            <p>Por WhatsApp, como le hablarías a un ayudante: el cliente, la dirección, los trabajos, cuántos y a cuánto.
+              También puedes escribirlo.</p>
           </div>
           <div class="card"><span class="num">2</span>
-            <h3>🤖 La IA calcula con tus tarifas</h3>
-            <p>Identifica cada servicio, aplica tus precios y suma el total.</p>
+            <h3>🤖 La IA lo entiende</h3>
+            <p>Saca los trabajos, las cantidades y los precios de tu audio. El sistema calcula el total. La IA nunca
+              inventa precios.</p>
           </div>
           <div class="card"><span class="num">3</span>
-            <h3>📲 Recibe tu PDF y envíalo</h3>
-            <p>Obtienes una proforma profesional en PDF, lista para mandar por WhatsApp.</p>
+            <h3>📄 Recibes tu proforma</h3>
+            <p>Te llega el PDF en el mismo chat, en segundos. Se lo reenvías a tu cliente y listo.</p>
           </div>
         </div>
 
         <div class="ejemplo">
-          <strong>Ejemplo real de uso</strong>
-          <q>Me pidieron instalar una puerta. Por la instalación cobro 250 bolivianos y por el trabajo adicional 50.</q>
+          <strong>Ejemplo</strong>
+          <q>Para doña Rosa, en Equipetrol: cambio de 2 grifos a 80 cada uno y un inodoro 150.</q>
           <table>
             <tr>
-              <td>Instalación de puerta</td>
-              <td>Bs 250</td>
+              <td>Cambio de grifo (2 × Bs 80)</td>
+              <td>Bs 160</td>
             </tr>
             <tr>
-              <td>Trabajo adicional</td>
-              <td>Bs 50</td>
+              <td>Instalación de inodoro (1 × Bs 150)</td>
+              <td>Bs 150</td>
             </tr>
             <tr class="total">
               <td>Total de la proforma</td>
-              <td>Bs 300</td>
+              <td>Bs 310</td>
             </tr>
           </table>
         </div>
       </div>
     </section>
 
-    <!-- 4. Qué incluye -->
+    <!-- 4. Qué trae la proforma -->
     <section id="incluye">
       <div class="wrap">
         <p class="kicker">La proforma</p>
-        <h2>Qué incluye tu proforma</h2>
-        <p class="lead">Un documento claro que tu cliente entiende de un vistazo.</p>
-        <ul class="lista">
-          <li>Datos del trabajador y del cliente</li>
-          <li>Detalle de los servicios</li>
-          <li>Total en números y en letras</li>
-          <li>Plazo de ejecución</li>
-          <li>Anticipo</li>
-          <li>Garantía</li>
-          <li>Leyenda "Materiales no incluidos"</li>
-        </ul>
-        <p class="nota">💡 LoCotizo cotiza solo mano de obra. Los materiales los compra el cliente.</p>
+        <h2>Qué trae tu proforma</h2>
+        <p class="lead">Un documento ordenado que tu cliente entiende de una.</p>
+        <div class="prof-grid">
+          <div>
+            <ul class="lista">
+              <li>Número correlativo, fecha y validez de 15 días</li>
+              <li>Tus datos (nombre, oficio y WhatsApp) y los del cliente (nombre y dirección)</li>
+              <li>Una tabla con cada trabajo: cantidad, precio unitario y subtotal</li>
+              <li>El total en números y en letras, por ejemplo: "NOVECIENTOS DIEZ 00/100 BOLIVIANOS"</li>
+              <li>Condiciones: plazo, forma de pago (por defecto 50% de anticipo y 50% al terminar) y garantía (por
+                defecto 30 días). Si las dices en el audio, usa las tuyas.</li>
+              <li>Espacio para la firma del trabajador y del cliente</li>
+            </ul>
+            <p class="nota">💡 LoCotizo cotiza solo mano de obra. Los materiales corren por cuenta del cliente.</p>
+          </div>
+          <figure>
+            <img src="img/proforma-ejemplo.png" class="prof-img" width="612" height="864" loading="lazy"
+              alt="Ejemplo de proforma en PDF hecha con LoCotizo: 4 trabajos de plomería, total Bs 910,00">
+            <figcaption class="prof-pie">Proforma de ejemplo (datos ficticios)</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4b. Qué sabe hacer -->
+    <section id="funciones">
+      <div class="wrap">
+        <p class="kicker">El bot</p>
+        <h2>Qué sabe hacer</h2>
+        <p class="lead">Está hecho para trabajar como trabaja el maestro.</p>
+        <div class="grid2">
+          <div class="card">
+            <div class="ico">👋</div>
+            <h3>Te conoce desde el primer mensaje</h3>
+            <p>La primera vez te pide tu nombre y tu oficio, para que salgan en todas tus proformas.</p>
+          </div>
+          <div class="card">
+            <div class="ico">✋</div>
+            <h3>Si te olvidas un precio, te lo pide</h3>
+            <p>No lo inventa. Guarda la proforma pendiente y la completa con tu siguiente audio. Escribe "cancelar" para
+              empezar de cero.</p>
+          </div>
+          <div class="card">
+            <div class="ico">🗣️</div>
+            <h3>Entiende cómo hablas</h3>
+            <p>Habla como el maestro y reconoce los barrios de Santa Cruz.</p>
+          </div>
+          <div class="card">
+            <div class="ico">📲</div>
+            <h3>No hay que instalar nada</h3>
+            <p>Funciona dentro de WhatsApp, el que ya usas todos los días.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -820,30 +1001,31 @@
     <section id="precios">
       <div class="wrap">
         <p class="kicker">Precios</p>
-        <h2>Paquetes a tu medida</h2>
-        <p class="lead">Prueba gratis y elige el paquete que mejor se adapte a tu trabajo.</p>
+        <h2>Empieza gratis, paga solo lo que usas</h2>
+        <p class="lead">Sin mensualidad. Compras un plan cuando lo necesitas.</p>
         <div class="precios">
           <div class="plan">
-            <h3>Prueba gratuita</h3>
-            <div class="precio">Bs 0</div>
+            <h3>Para empezar</h3>
+            <div class="precio">Gratis</div>
             <p>5 proformas.</p>
           </div>
           <div class="plan">
-            <h3>Paquete Básico</h3>
-            <div class="precio">Bs 25</div>
+            <h3>Plan 1</h3>
+            <div class="precio">Bs 20</div>
             <p>10 proformas.</p>
           </div>
           <div class="plan dest">
-            <h3>Paquete Emprendedor</h3>
+            <h3>Plan 2</h3>
             <div class="precio">Bs 60</div>
             <p>30 proformas.</p>
           </div>
           <div class="plan">
-            <h3>Paquete Profesional</h3>
+            <h3>Plan 3</h3>
             <div class="precio">Bs 100</div>
             <p>60 proformas.</p>
           </div>
         </div>
+        <p class="nota">💳 El pago con QR estará disponible pronto.</p>
       </div>
     </section>
 
@@ -863,12 +1045,12 @@
     <section id="contacto">
       <div class="wrap">
         <p class="kicker">Contacto</p>
-        <h2>¿Eres trabajador de oficio? Queremos escucharte</h2>
-        <p class="lead">Ayúdanos a construir LoCotizo respondiendo una encuesta corta.</p>
-        <!-- ENLACE DE LA ENCUESTA: reemplaza "#" por el enlace de Google Forms -->
-        <a href="https://forms.gle/oD3PF4WaUZBLARkf9" class="btn" id="encuesta">Responder la encuesta</a>
+        <h2>¿Eres maestro? Prueba LoCotizo</h2>
+        <p class="lead">Llena el formulario con tu número de WhatsApp y te damos acceso al bot.</p>
+        <!-- ENLACE DE LA ENCUESTA / FORMULARIO (también está en el botón del inicio) -->
+        <a href="https://forms.gle/oD3PF4WaUZBLARkf9" class="btn" id="encuesta" target="_blank" rel="noopener">Quiero probar LoCotizo</a>
         <br>
-        <span class="badge">📱 App en desarrollo – Próximamente en Play Store</span>
+        <span class="badge">🧪 Versión de prueba: te damos acceso por orden de llegada</span>
       </div>
     </section>
   </main>
